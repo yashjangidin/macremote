@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacRemote</title>
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body>
+<main>
+  <header><div class="logo"></div><div><h1>MacRemote</h1><div class="muted" id="host"></div></div></header>
+
+  <section id="setCode" hidden>
+    <h2 id="codeTitle">Choose your access code</h2>
+    <p class="muted">You will type this on your phone or another computer to sign in.
+      At least 10 characters. Changing it signs out every device.</p>
+    <form id="codeForm">
+      <input id="c1" type="password" placeholder="New access code" autocomplete="new-password">
+      <input id="c2" type="password" placeholder="Type it again" autocomplete="new-password">
+      <div class="row"><button type="submit">Save code</button><button type="button" id="cancel" class="ghost" hidden>Cancel</button></div>
+      <div class="err" id="codeErr"></div>
+    </form>
+  </section>
+
+  <section id="ready" hidden>
+    <h2>Open this on your phone or any computer</h2>
+    <div class="status"><span class="dot" id="tdot"></span><span id="tstatus">Starting secure link…</span></div>
+    <div id="links"></div>
+    <p class="muted">Then sign in with your access code. On iPhone: Share → Add to Home Screen.
+      The link changes each time MacRemote restarts; this page always shows the current one.</p>
+  </section>
+
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <label class="toggle"><input type="checkbox" id="lan"> Also allow same Wi-Fi (not encrypted)</label>
+    <div class="row">
+      <button class="ghost" id="change">Change access code</button>
+      <button class="ghost danger" id="signout">Sign out all devices (<span id="devices">0</span>)</button>
+    </div>
+    <div class="reset">
+      <button class="ghost danger" id="reset">Reset everything</button>
+      <span class="muted">Deletes your access code and signs out every device. You choose a new code after.</span>
+    </div>
+  </section>
+</main>
+<script src="/static/panel.js"></script>
+</body>
+</html>

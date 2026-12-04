@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MacRemote">
+<title>MacRemote</title>
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="dot" id="dot"></span><b id="host">MacRemote</b>
+    <div class="tabs" id="tabs"><button id="tTerm" class="on">Terminal</button><button id="tScreen">Screen</button></div><button id="out" class="out" title="Sign out">⎋</button>
+  </header>
+
+  <form id="setup" class="view" autocomplete="on">
+    <div class="big">Sign in</div>
+    <div class="muted" id="setupNote">Enter the access code you chose on your computer.</div>
+    <input id="code" type="password" placeholder="Access code" autocomplete="current-password" autocapitalize="off" autocorrect="off">
+    <button id="login" type="submit">Sign in</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div id="vTerm" class="view on">
+    <div id="term"></div>
+    <div class="keys" id="tkeys">
+      <button data-k="esc">Esc</button><button data-k="tab">Tab</button><button id="ctrl">Ctrl</button>
+      <button data-k="up">↑</button><button data-k="down">↓</button><button data-k="left">←</button><button data-k="right">→</button>
+      <button data-k="^c">^C</button><button data-k="^d">^D</button><button data-k="|">|</button><button data-k="~">~</button><button data-k="/">/</button>
+    </div>
+  </div>
+
+  <div id="vScreen" class="view">
+    <div id="wrap"><div id="sc"><img id="shot" alt=""><svg id="cur" viewBox="0 0 20 24" aria-hidden="true"><path d="M1.5 1.5v17.6l4.6-4.4 3.1 7.2 3-1.3-3-7.1h6.4z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div><input id="kbd" autocapitalize="off" autocorrect="off" autocomplete="off"></div>
+    <div id="pad"><div id="padHint">Trackpad<br>drag = move · tap = click · 2-finger tap = right-click<br>2-finger drag = scroll · tap, then tap-hold-drag = drag</div>
+      <div id="joy"><div id="knob"></div></div></div>
+    <div id="speedBox" class="sheet" hidden>
+      <label>Pointer speed <span id="spV"></span><input type="range" id="sp" min="0.3" max="3" step="0.1"></label>
+      <label>Scroll speed <span id="scV"></span><input type="range" id="scs"min="0.2" max="3" step="0.1"></label>
+      <div class="muted">Matches your computer's own pointer speed by default.</div>
+      <div class="lbl">Picture quality</div>
+      <div class="seg" id="qSeg"><button data-q="low">Fast</button><button data-q="auto">Normal</button><button data-q="high">Sharp</button></div>
+      <div id="monWrap" hidden><div class="lbl">Screen</div><div class="seg" id="monSeg"></div></div>
+    </div>
+    <div id="clipBox" class="sheet" hidden>
+      <div class="lbl">Shared clipboard</div>
+      <textarea id="clipTxt" rows="4" placeholder="Text to send, or text from the computer"></textarea>
+      <div class="grid2">
+        <button id="clipGet">⬇ Get computer's</button><button id="clipSet">⬆ Send to computer</button>
+        <button id="clipPaste">Paste from phone</button><button id="clipCopy">Copy to phone</button>
+      </div>
+    </div>
+    <div id="powerBox" class="sheet" hidden>
+      <div class="lbl">Volume</div>
+      <div class="grid3"><button data-p="vol_down">🔉 −</button><button data-p="mute">🔇 Mute</button><button data-p="vol_up">🔊 +</button></div>
+      <div class="lbl">Brightness</div>
+      <div class="grid3"><button data-p="bright_down">☀ −</button><span></span><button data-p="bright_up">☀ +</button></div>
+      <div class="lbl">Power</div>
+      <div class="grid2"><button data-p="lock">🔒 Lock</button><button data-p="sleep" data-ask="Put the computer to sleep?">🌙 Sleep</button>
+        <button data-p="restart" data-ask="Restart the computer?" class="warn">↻ Restart</button><button data-p="shutdown" data-ask="Shut down the computer? You cannot turn it back on from the phone." class="warn">⏻ Shut down</button></div>
+    </div>
+    <div id="toast" hidden></div>
+    <div class="keys" id="skeys">
+      <button id="kb">⌨︎</button><button id="joyBtn">Joystick</button><button data-sheet="speedBox">Settings</button><button data-sheet="clipBox">Clipboard</button><button data-sheet="powerBox">Power</button><button id="drag">Drag</button><button id="zoom">Zoom</button>
+      <button data-s="esc">Esc</button><button data-s="enter">⏎</button><button data-s="backspace">⌫</button><button data-s="tab">Tab</button>
+      <button data-sm="cmd+space">⌘Space</button><button data-sm="cmd+tab">⌘Tab</button><button data-sm="cmd+c">⌘C</button><button data-sm="cmd+v">⌘V</button><button data-sm="cmd+z">⌘Z</button><button data-sm="cmd+w">⌘W</button>
+      <button data-s="up">↑</button><button data-s="down">↓</button><button data-s="left">←</button><button data-s="right">→</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/addon-fit.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

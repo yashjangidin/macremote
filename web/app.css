@@ -1,0 +1,52 @@
+  :root{--bg:#0d0f12;--panel:#171a1f;--line:#262a31;--ink:#e7e9ee;--muted:#8a909c;--accent:#4f8cff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px -apple-system,system-ui,sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+  header{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  header .dot{width:9px;height:9px;border-radius:50%;background:#d64545}
+  header .dot.on{background:#2fb36b}
+  header b{flex:1;font-weight:600}
+  .tabs{display:flex;gap:4px;background:var(--panel);border-radius:10px;padding:3px}
+  .tabs button{border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;font:inherit}
+  .tabs button.on{background:var(--line);color:var(--ink)}
+  .view{flex:1;display:none;min-height:0;flex-direction:column}
+  .view.on{display:flex}
+  #term{flex:1;min-height:0;padding:4px}
+  .keys{display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;border-top:1px solid var(--line);background:var(--panel)}
+  .keys button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 11px;font:13px ui-monospace,monospace}
+  .keys button.on{background:var(--accent);border-color:var(--accent)}
+  #wrap{flex:none;max-height:62%;overflow:auto;position:relative;background:#000;touch-action:none}
+  #sc{position:relative;width:100%}
+  #shot{display:block;width:100%;user-select:none;-webkit-user-drag:none}
+  #cur{position:absolute;width:15px;height:18px;pointer-events:none;display:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+  #pad{flex:1;min-height:120px;position:relative;background:#14171c;border-top:1px solid var(--line);touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;color:#4b5260;font-size:12px;line-height:1.7;padding:12px;user-select:none}
+  #kbd{position:absolute;opacity:0;width:1px;height:1px;left:-10px;top:0}
+  #setup{flex:1;flex-direction:column;gap:12px;padding:24px}
+  #setup input{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+  #setup button{padding:12px;border-radius:10px;border:0;background:var(--accent);color:#fff;font:inherit}
+  .muted{color:var(--muted);font-size:13px}
+  #setup .big{font-size:22px;font-weight:600}
+  .err{color:#ff6b6b;font-size:13px;min-height:18px}
+  .out{border:0;background:none;color:var(--muted);font-size:18px;padding:4px 8px}
+  #tabs,.out{visibility:hidden}
+  body.in #tabs,body.in .out{visibility:visible}
+  #padHint{pointer-events:none}
+  #joy{display:none;position:relative;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#1e232b,#14171c);border:2px solid #2c323c}
+  #knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#4f8cff;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  #pad.joymode #padHint{display:none}
+  #pad.joymode #joy{display:block}
+  .sheet{position:absolute;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;z-index:5;display:flex;flex-direction:column;gap:10px;max-height:70%;overflow:auto}
+  .sheet[hidden]{display:none}
+  .sheet label{display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .sheet input{width:100%}
+  .sheet .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .sheet button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 8px;font:14px -apple-system,system-ui,sans-serif}
+  .sheet button.on{background:var(--accent);border-color:var(--accent)}
+  .sheet button.warn{color:#ff7a7a}
+  .seg{display:flex;gap:6px}.seg button{flex:1}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  #clipTxt{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:14px -apple-system,system-ui,sans-serif;resize:vertical}
+  #toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;z-index:9;pointer-events:none;white-space:nowrap}
+  #toast[hidden]{display:none}
+  #vScreen{position:relative}

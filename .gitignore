@@ -1,0 +1,7 @@
+.venv/
+.venv-win/
+build/
+dist/
+*.spec
+__pycache__/
+bin/
