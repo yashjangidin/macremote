@@ -4,6 +4,10 @@ Control your Windows PC or Mac from any phone or browser — terminal, live scre
 trackpad, clipboard, power and more. **Free. No account. No app to install on the phone.**
 The phone side is just a web page (works in iPhone Safari and Android Chrome).
 
+| Phone sign-in | Control panel (on the computer) |
+|---|---|
+| ![Phone sign-in](docs/login.jpg) | ![Control panel](docs/control-panel.jpg) |
+
 ## Install
 
 - **Windows:** run `MacRemote.exe` (or build it: `.\build_windows.ps1`).
